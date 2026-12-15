@@ -1,0 +1,320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mia Saves the House</title>
+<meta name="claude:search" content="A Christmas escape game in English about a girl alone at home on Christmas Eve. Pupils practise present simple and present continuous, adverbs of frequency, questions, short answers and negatives in six rooms and a final phone call, lighting up a cutaway house as they go.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: cutaway house on a snowy night (rooms light up as you solve them), one paper task card below */
+:root{--night:#0d1b3d;--night2:#233a73;--paper:#fffaf0;--ink:#1c2340;--glow:#ffd36b;--berry:#d8344f;--pine:#1b7a57;--line:#cfd6ea;--soft:#eef1fb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;background:linear-gradient(var(--night),var(--night2));background-color:var(--night);font:500 1.05rem/1.5 Nunito,system-ui,sans-serif}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+main{position:relative;max-width:760px;margin:0 auto;padding-block:16px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{text-align:center;color:var(--glow);font-size:clamp(2rem,8vw,3.1rem);margin-bottom:6px}
+h2{font-size:1.55rem}
+svg#house{display:block;width:100%;max-width:440px;margin:0 auto}
+.rn{font:800 11.5px 'Baloo 2',Nunito,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;align-items:center;font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0 12px;min-height:34px}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(14px,4vw,28px);box-shadow:0 12px 40px #0007}
+.story{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.cs{font-size:.93rem;opacity:.8;margin:0 0 12px}
+button{font:800 1rem Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--pine)}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #2f6fe0;outline-offset:2px}
+.primary{background:var(--pine);border-color:var(--pine);color:#fff}
+.restart{background:none;color:#fff;border-color:#ffffff55;min-height:30px;padding:2px 10px;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.line{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.line>.sent{flex:1 1 260px;min-width:0;font-size:1.08rem}
+.line>.row{flex:0 1 auto;min-width:0;max-width:100%}
+.line>.sent{overflow-wrap:anywhere}
+.gap{display:inline-block;min-width:3em;border-bottom:3px solid var(--ink);text-align:center;font-weight:800;margin:0 2px}
+mark{background:#ffe48a;color:inherit;border-radius:4px;padding:0 4px}
+.right{background:#dff3e9!important;border-color:var(--pine)!important}
+.wrong,.bad{background:#fde5ea!important;border-color:var(--berry)!important}
+.slot.bad{background:none!important}
+.msg{font-weight:800;margin:12px 0 0;min-height:1.5em}
+.msg.good{color:var(--pine)}.msg.no{color:var(--berry)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.hint{margin-top:12px;background:#fff1c2;border-radius:10px;padding:10px 14px}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.slot.ok{border-color:var(--pine);background:#dff3e9}
+.ask{font-size:1.15rem;margin:6px 0}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.info>div{flex:1 1 220px;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:.98rem}
+.week{display:flex;gap:3px}
+.day{width:24px;height:24px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#7b86a8}
+.day.on{background:var(--pine);border-color:var(--pine);color:#fff}
+input{font:700 1.05rem Nunito,sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%;min-height:44px}
+input.ok{border-color:var(--pine);background:#dff3e9}input.bad{border-color:var(--berry)}
+.pic{font-size:2.2rem;width:3rem;text-align:center}
+.cert{border:4px double var(--berry);border-radius:14px;padding:16px;text-align:center;margin:14px 0}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <h1>Mia Saves the House</h1>
+  <svg id="house" viewBox="0 0 360 225" role="img" aria-label="A house with six rooms"></svg>
+  <div class="bar" id="bar"></div>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+<script>
+const KEY='mia-house-v1';
+const ROOMS=[['Front door','💡'],['Kitchen','🔔'],['Living room','🎵'],['Stairs','👻'],['Bedroom','🔦'],['Attic','📹']];
+const fresh=()=>({team:'',room:0,hints:0,mistakes:0,start:0,end:0});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.room==='number')S=Object.assign(fresh(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=q=>document.querySelector(q);
+const card=$('#card');
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+const clock=()=>{const s=Math.floor(((S.end||Date.now())-S.start)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let msg,cur={};
+const say=(t,good)=>{msg.textContent=t;msg.className='msg '+(good?'good':'no')};
+const wrong=t=>{S.mistakes++;save();say(t,false)};
+
+function house(){
+  const pos=[[0,1],[1,1],[2,1],[0,0],[1,0],[2,0]];
+  let g='<polygon points="18,64 180,8 342,64" fill="#6b3a2a"/><rect x="30" y="62" width="300" height="156" fill="#2a2147"/>';
+  g+='<rect x="262" y="22" width="22" height="34" fill="#7c4a37"/>';
+  ROOMS.forEach(([name,emoji],i)=>{
+    const x=30+pos[i][0]*100,y=62+pos[i][1]*78,lit=i<S.room||S.end,now=i===S.room&&S.start&&!S.end&&S.room<6;
+    g+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="94" height="72" rx="6" fill="'+(lit?'#ffd36b':'#14224a')+'" stroke="'+(now?'#fff':'#3d4f86')+'" stroke-width="'+(now?4:2)+'"/>';
+    g+='<text class="rn" x="'+(x+10)+'" y="'+(y+21)+'" fill="'+(lit?'#1c2340':'#c9d6ff')+'">'+(i+1)+' '+name+'</text>';
+    if(lit)g+='<text x="'+(x+50)+'" y="'+(y+60)+'" font-size="30" text-anchor="middle">'+emoji+'</text>';
+  });
+  if(S.end)g+='<text x="342" y="222" font-size="30" text-anchor="end">🚓</text>';
+  $('#house').innerHTML=g;
+}
+function restart(){
+  let sure=false;
+  const b=el('button',{className:'restart',textContent:'Restart',onclick:()=>{if(!sure){sure=true;b.textContent='Tap again to restart';setTimeout(()=>{sure=false;b.textContent='Restart'},4000);return}S=fresh();save();render()}});
+  return b;
+}
+function chrome(){
+  house();
+  const b=$('#bar');b.replaceChildren();
+  if(S.start)b.append(el('span',{textContent:'Team: '+S.team}),el('span',{id:'time',textContent:'Time: '+clock()}),el('span',{textContent:'Hints: '+S.hints}),restart());
+}
+setInterval(()=>{const t=$('#time');if(t&&!S.end)t.textContent='Time: '+clock()},1000);
+
+function frame(title,story,cs,hint,check){
+  msg=el('p',{className:'msg'});
+  const body=el('div'),actions=el('div',{className:'actions'});
+  if(check)actions.append(el('button',{className:'primary',id:'check',textContent:'Check',onclick:check}));
+  const h=el('button',{textContent:'Hint (česky)',onclick:()=>{S.hints++;save();chrome();h.disabled=true;actions.after(el('p',{className:'hint',innerHTML:hint}))}});
+  actions.append(h);
+  card.replaceChildren(el('h2',{textContent:title}),el('p',{className:'story',innerHTML:story}),el('p',{className:'cs',textContent:cs}),body,msg,actions);
+  return body;
+}
+let finished=false;
+function solved(){
+  if(finished)return;finished=true;
+  const i=S.room;
+  card.querySelectorAll('button,input').forEach(n=>{if(!n.classList.contains('restart'))n.disabled=true});
+  S.room++;save();chrome();
+  say('Brilliant! Trick '+(i+1)+' is ready: '+ROOMS[i][1],true);
+  const next=el('button',{className:'primary',id:'next',textContent:S.room<6?'Next room ➜':'Call the police ➜',onclick:()=>{render();scrollTo({top:0})}});
+  msg.after(el('div',{className:'actions'},next));next.focus();
+}
+
+/* rows with a gap and 2-3 options; items: {text with ___, opts, ok, pre?} */
+function choiceRows(body,items,done){
+  let left=items.length;
+  items.forEach(it=>{
+    const [a,b]=it.text.includes('___')?it.text.split('___'):[it.text+' ➜ ',''];
+    const gap=el('span',{className:'gap',textContent:' '}),g=el('div',{className:'row'});
+    shuffle(it.opts).forEach(o=>{
+      const bt=el('button',{textContent:o,onclick:()=>{
+        if(o!==it.ok){bt.classList.add('wrong');bt.disabled=true;return wrong('Not this one. Try again!')}
+        gap.textContent=o;bt.classList.add('right');g.querySelectorAll('button').forEach(c=>c.disabled=true);say('Yes!',true);if(!--left)done();
+      }});
+      bt.dataset.ok=o===it.ok?1:0;g.append(bt);
+    });
+    const sent=el('div',{className:'sent'});
+    const s1=el('span',{innerHTML:(it.pre||'')+a}),s2=el('span',{innerHTML:b});
+    sent.append(s1,gap,s2);
+    body.append(el('div',{className:'line'},sent,g));
+  });
+}
+/* tap words in the right order; list: [promptHTML, [tokens]] */
+function builder(body,list,done){
+  let n=0,made=[];
+  const count=el('p',{className:'cs'}),prompt=el('p',{className:'ask'}),slot=el('div',{className:'slot row'}),pool=el('div',{className:'row pool'});
+  body.append(count,prompt,slot,pool);
+  function load(){
+    made=[];slot.replaceChildren();pool.replaceChildren();slot.className='slot row';
+    const [p,target]=list[n];cur={target};
+    count.textContent='Sentence '+(n+1)+' / '+list.length;prompt.innerHTML=p;
+    let mix;do{mix=shuffle(target)}while(target.length>1&&mix.join()===target.join());
+    mix.forEach(w=>{const b=el('button',{textContent:w,onclick:()=>{
+      const item={w};
+      const c=el('button',{className:'opt',textContent:w,onclick:()=>{made.splice(made.indexOf(item),1);c.remove();b.disabled=false;slot.className='slot row'}});
+      made.push(item);slot.append(c);b.disabled=true;
+      if(made.length===target.length)verify();
+    }});pool.append(b)});
+  }
+  function verify(){
+    if(made.map(x=>x.w).join(' ')!==cur.target.join(' ')){slot.className='slot row bad';return wrong('Not yet. Tap a word in the box to take it back.')}
+    slot.className='slot row ok';say('Yes!',true);n++;
+    if(n===list.length){card.querySelectorAll('.pool button,.slot button').forEach(x=>x.disabled=true);return done()}
+    setTimeout(load,700);
+  }
+  load();
+}
+
+const rooms=[
+/* 1 front door: present simple or continuous */
+()=>{
+  const b=frame('Room 1: The front door','Two men are outside. Are they friends? Mia looks through the window. <b>Choose the correct form.</b>','Podívej se na modře označená slova. Ta ti řeknou, jestli věta mluví o zvyku, nebo o tom, co se děje právě teď.',
+   '<b>Present simple</b> = zvyk, pravidelně (<i>usually, often, sometimes, never</i>). <b>Present continuous</b> = děje se to právě teď (<i>right now, now, Look!, Listen!</i>). Tvar: <b>am / is / are + sloveso-ing</b>.');
+  choiceRows(b,[
+    {text:'My family <mark>usually</mark> ___ the evening together.',opts:['spends','is spending'],ok:'spends'},
+    {text:'<mark>Right now</mark> two men ___ at the window.',opts:['look','are looking'],ok:'are looking'},
+    {text:'I <mark>never</mark> ___ the door for strangers.',opts:['open','am opening'],ok:'open'},
+    {text:'<mark>Look!</mark> The man ___ a ladder.',opts:['carries','is carrying'],ok:'is carrying'},
+    {text:'Dad <mark>often</mark> ___ presents in the garage.',opts:['hides','is hiding'],ok:'hides'},
+    {text:'<mark>Listen!</mark> Someone ___ in the kitchen.',opts:['walks','is walking'],ok:'is walking'},
+    {text:'The dog <mark>sometimes</mark> ___ at the door.',opts:['barks','is barking'],ok:'barks'},
+    {text:'Mia ___ behind the sofa <mark>now</mark>.',opts:['hides','is hiding'],ok:'is hiding'}
+  ],solved);
+},
+/* 2 kitchen: adverbs of frequency */
+()=>{
+  const b=frame('Room 2: The kitchen','The men want Mia\'s food! Mia knows her week. Look at the days and choose <b>never, sometimes, often</b> or <b>usually</b>.','Zelená políčka jsou dny, kdy Mia danou věc dělá. Potom ještě poskládáš věty.',
+   '<b>never</b> = nikdy (0 dní), <b>sometimes</b> = někdy (1–2 dny), <b>often</b> = často (4–5 dní), <b>usually</b> = obvykle (6 dní). Příslovce stojí <b>před</b> významovým slovesem (<i>I usually eat</i>), ale <b>za</b> am/is/are (<i>He is never late</i>).');
+  b.append(el('p',{className:'cs',innerHTML:'<b>0 days</b> = never · <b>1–2</b> = sometimes · <b>4–5</b> = often · <b>6</b> = usually'}));
+  const pat={0:[],1:[3],2:[1,4],4:[0,2,4,5],5:[0,1,3,4,6],6:[0,1,2,3,4,6]};
+  const acts=[['eats pizza',2,'sometimes'],['eats fish',0,'never'],['plays games',4,'often'],['walks to school',6,'usually'],['reads comics',1,'sometimes'],['eats spinach',0,'never'],['drinks hot chocolate',5,'often'],['watches cartoons',6,'usually']];
+  const holder=el('div'),stage2=el('div');b.append(holder,stage2);
+  let left=acts.length;
+  acts.forEach(([act,n,ok])=>{
+    const gap=el('span',{className:'gap',textContent:' '}),g=el('div',{className:'row'});
+    ['never','sometimes','often','usually'].forEach(o=>{const bt=el('button',{textContent:o,onclick:()=>{
+      if(o!==ok){bt.classList.add('wrong');bt.disabled=true;return wrong('Count the green days again.')}
+      gap.textContent=o;bt.classList.add('right');g.querySelectorAll('button').forEach(c=>c.disabled=true);say('Yes!',true);
+      if(!--left){say('Now build the sentences.',true);stage2.append(el('h3',{textContent:'Now put the word in the right place'}));
+        builder(stage2,[
+          ['Obvykle snídám doma.<br>I / usually / eat…',['I','usually','eat','breakfast','at','home','.']],
+          ['Ona nikdy ráno nekouká na televizi.',['She','never','watches','TV','in','the','morning','.']],
+          ['My často hrajeme hry po večeři.',['We','often','play','games','after','dinner','.']],
+          ['On nikdy nechodí pozdě.',['He','is','never','late','.']]
+        ],solved)}
+    }});bt.dataset.ok=o===ok?1:0;g.append(bt)});
+    const days=el('div',{className:'week'});'MTWTFSS'.split('').forEach((d,i)=>days.append(el('span',{className:'day'+(pat[n].includes(i)?' on':''),textContent:d})));
+    holder.append(el('div',{className:'line'},el('div',{className:'sent'},'Mia ',gap,' '+act+'.',el('div',{style:'margin-top:6px'},days)),g));
+  });
+},
+/* 3 living room: negatives */
+()=>{
+  const b=frame('Room 3: The living room','Shh! The men must hear nothing. Mia turns every sentence into a <b>negative</b> sentence.','Přepiš větu do záporu. Klikej na slova ve správném pořadí.',
+   '<b>Present simple:</b> I / you / we / they + <b>don\'t</b> + sloveso; he / she / it + <b>doesn\'t</b> + sloveso (bez -s!). <b>Present continuous:</b> <b>am not / isn\'t / aren\'t</b> + sloveso-ing. I am not = <b>I\'m not</b>.');
+  builder(b,[
+    ['<b>I watch TV at night.</b><br>➜ negative',['I',"don't",'watch','TV','at','night','.']],
+    ['<b>Dad likes spiders.</b><br>➜ negative',['Dad',"doesn't",'like','spiders','.']],
+    ['<b>The cat is sleeping.</b><br>➜ negative',['The','cat',"isn't",'sleeping','.']],
+    ['<b>They are wearing hats.</b><br>➜ negative',['They',"aren't",'wearing','hats','.']],
+    ['<b>I am watching TV.</b><br>➜ negative',["I'm",'not','watching','TV','.']]
+  ],solved);
+},
+/* 4 stairs: questions */
+()=>{
+  const b=frame('Room 4: The stairs','Mia is on the stairs with a ghost costume. She wants to ask the men some <b>questions</b>.','Poskládej otázku. V češtině je to napovězeno.',
+   '<b>Present simple:</b> Do / Does + podmět + sloveso? (<i>Does</i> = he, she, it). <b>Present continuous:</b> Am / Is / Are + podmět + sloveso-ing? Se slovem What: <i>What are you doing?</i> <b>ever</b> = někdy (jen v otázce).');
+  builder(b,[
+    ['Hraješ si někdy venku?',['Do','you','ever','play','outside','?']],
+    ['Vaří táta obvykle večeři?',['Does','Dad','usually','cook','dinner','?']],
+    ['Leze ten muž po žebříku?',['Is','the','man','climbing','the','ladder','?']],
+    ['Utíkají teď?',['Are','they','running','now','?']],
+    ['Co teď děláš?',['What','are','you','doing','right','now','?']]
+  ],solved);
+},
+/* 5 bedroom: short answers */
+()=>{
+  const b=frame('Room 5: The bedroom','Mia\'s torch makes a light show. Read the cards and give <b>short answers</b>.','Přečti si kartičky a vyber správnou krátkou odpověď.',
+   'Krátká odpověď opakuje pomocné sloveso z otázky. <i>Do you…?</i> → Yes, I <b>do</b>. / No, I <b>don\'t</b>. <i>Are you…?</i> → Yes, I <b>am</b>. / No, I\'<b>m not</b>. <i>Does he…?</i> → Yes, he <b>does</b>. / No, he <b>doesn\'t</b>. <i>Is he…?</i> → Yes, he <b>is</b>. / No, he <b>isn\'t</b>.');
+  b.append(el('div',{className:'info'},
+    el('div',{innerHTML:'<b>Mia</b><br>I <mark>usually</mark> wake up at seven.<br>I <mark>never</mark> eat fish.<br><mark>Right now</mark> I\'m hiding.<br>I\'m not sleeping.'}),
+    el('div',{innerHTML:'<b>Dad</b><br>He works at the airport.<br>He doesn\'t like snow.<br><mark>Right now</mark> he is driving home.'})));
+  choiceRows(b,[
+    {text:'Do you usually wake up at seven?',opts:['Yes, I do.',"No, I don't.",'Yes, I am.'],ok:'Yes, I do.'},
+    {text:'Do you ever eat fish?',opts:["No, I don't.",'Yes, I do.',"No, I'm not."],ok:"No, I don't."},
+    {text:'Are you sleeping now?',opts:['Yes, I am.',"No, I'm not.","No, I don't."],ok:"No, I'm not."},
+    {text:'Are you hiding right now?',opts:['Yes, I am.',"No, I'm not.",'Yes, I do.'],ok:'Yes, I am.'},
+    {text:'Does Dad work at the airport?',opts:['Yes, he does.',"No, he doesn't.",'Yes, he is.'],ok:'Yes, he does.'},
+    {text:'Does Dad like snow?',opts:["No, he doesn't.",'Yes, he does.',"No, he isn't."],ok:"No, he doesn't."},
+    {text:'Is Dad driving home now?',opts:['Yes, he is.',"No, he isn't.",'Yes, he does.'],ok:'Yes, he is.'}
+  ],solved);
+},
+/* 6 attic: spy camera, present continuous spelling */
+()=>{
+  const list=[['🧗','The man is ___ the ladder. (climb)','climbing'],['🏃','Two men are ___ away. (run)','running'],['🐈','The cat is ___ on the sofa. (sit)','sitting'],['🍰','Mia is ___ a cake. (make)','making'],['📞','Mia is ___ the police. (call)','calling'],['🌨️','The snow is ___ now. (fall)','falling']];
+  const inputs=[];
+  const b=frame('Room 6: The attic','Mia has got a spy camera in the attic. <b>What is happening right now?</b> Write the verb with <b>-ing</b>.','Napiš sloveso ze závorky s koncovkou -ing.',
+   '<b>am / is / are + sloveso-ing.</b> Sloveso končí na -e: e vypadne (<i>make → making</i>). Jedna samohláska + jedna souhláska: souhláska se zdvojí (<i>run → running, sit → sitting</i>). Jinak jen přidej -ing (<i>climb → climbing</i>).',
+   ()=>{
+     const bad=inputs.filter(({inp,a})=>{const ok=norm(inp.value)===a;inp.className=ok?'ok':'bad';return !ok}).length;
+     bad?wrong(bad+' word(s) to fix. Check the spelling.'):solved();
+   });
+  list.forEach(([e,t,a])=>{
+    const [x,y]=t.split('___');
+    const inp=el('input',{size:11,autocomplete:'off',autocapitalize:'off',spellcheck:false});inp.setAttribute('aria-label',t.replace('___','…'));
+    inputs.push({inp,a});
+    b.append(el('div',{className:'line'},el('span',{className:'pic',textContent:e}),el('div',{className:'sent'},x,inp,y)));
+  });
+},
+];
+
+function final(){
+  const b=frame('The phone call','All six tricks are ready. The men run away! Now Mia calls the police. <b>Choose the correct words.</b>','Poslední úkol: smíšená gramatika. Dávej pozor na slova right now, never a na pomocná slovesa.',
+   'Zvyk = <b>present simple</b>. Právě teď = <b>am / is / are + sloveso-ing</b>. V otázce <i>Are you…?</i> odpovídáme <i>Yes, I am.</i> V otázce <i>Do the men…?</i> odpovídáme <i>No, they don\'t.</i>');
+  b.append(el('div',{className:'line'},el('div',{className:'sent',innerHTML:'<b>Police:</b> Hello, police. What is the problem?'})));
+  choiceRows(b,[
+    {pre:'<b>Mia:</b> ',text:'<mark>Right now</mark> two men ___ to open my window!',opts:['are trying','is trying','try'],ok:'are trying'},
+    {pre:'<b>Police:</b> ',text:'___ you alone?',opts:['Are','Do','Is'],ok:'Are'},
+    {pre:'<b>Mia:</b> ',text:'Yes, I ___. My parents are in the snow.',opts:['am','do','is'],ok:'am'},
+    {pre:'<b>Police:</b> ',text:'___ the men have a car?',opts:['Do','Does','Are'],ok:'Do'},
+    {pre:'<b>Mia:</b> ',text:'No, they ___. They are on foot.',opts:["don't","aren't","doesn't"],ok:"don't"},
+    {pre:'<b>Police:</b> ',text:'Stay calm. We ___ to your house now!',opts:['are coming','come','comes'],ok:'are coming'},
+    {pre:'<b>Mia:</b> ',text:'Thank you! I <mark>never</mark> ___ the police, but tonight I need help.',opts:['call','am calling','calls'],ok:'call'}
+  ],()=>{finished=true;S.end=Date.now();S.room=6;save();setTimeout(render,500)});
+}
+function win(){
+  chrome();
+  card.replaceChildren(
+    el('h2',{textContent:'Merry Christmas! 🎄'}),
+    el('p',{className:'story',innerHTML:'The police are at the door! The two men <b>aren\'t smiling</b> now. They <b>are sitting</b> in the police car and they <b>are</b> very quiet. Mia\'s parents <b>are coming</b> home through the snow. Mia <b>never</b> eats fish, but tonight she <b>is eating</b> a big Christmas cake. She <b>is</b> the hero of the night!'}),
+    el('div',{className:'cert'},el('h3',{textContent:'🏆 Home Hero Certificate'}),el('p',{textContent:S.team}),el('p',{textContent:'Time: '+clock()+' · Hints: '+S.hints+' · Mistakes: '+S.mistakes})),
+    el('p',{className:'cs',textContent:'Ukaž tuto obrazovku paní učitelce.'}));
+}
+function start(){
+  const name=el('input',{id:'team',maxLength:30,placeholder:'Your team name'});name.setAttribute('aria-label','Your team name');
+  const go=()=>{S=fresh();S.team=name.value.trim()||'Team Mia';S.start=Date.now();save();render()};
+  name.onkeydown=e=>{if(e.key==='Enter')go()};
+  msg=el('p');
+  card.replaceChildren(
+    el('h2',{textContent:'Can you help Mia?'}),
+    el('p',{className:'story',innerHTML:'It is <b>Christmas Eve</b> and there is a big snowstorm. Mia\'s parents <b>are</b> not home. Mia <b>is</b> alone. Suddenly she <b>sees</b> two men at the door. They <b>aren\'t</b> Santa! Help Mia in six rooms. In every room she makes a trick to scare the men. Nobody gets hurt.'}),
+    el('p',{textContent:'Work alone, in pairs or in a small team. You can fix every mistake.'}),
+    el('div',{className:'row'},name,el('button',{className:'primary',id:'go',textContent:'Start the game',onclick:go})));
+}
+function render(){
+  finished=false;chrome();
+  if(!S.start)start();else if(S.end)win();else if(S.room<6)rooms[S.room]();else final();
+}
+render();
+
+const cv=$('#snow'),cx=cv.getContext('2d');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let f=[];const size=()=>{cv.width=innerWidth;cv.height=innerHeight;f=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.5}))};
+  addEventListener('resize',size);size();
+  (function fall(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#fff';f.forEach(p=>{p.y+=p.r*.25;if(p.y>cv.height)p.y=-4;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(fall)})();
+}
+</script>
+
+</body></html>
